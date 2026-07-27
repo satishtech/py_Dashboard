@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Basics & Python Hub</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <header>
+
+            <h1>🧠 AI Basics & Python Hub</h1>
+
+            <p class="tagline">
+                Learn • Share • Grow Together
+            </p>
+
+        </header>
+
+        <!-- Description -->
+
+        <section class="description">
+
+            <h2>Welcome!</h2>
+
+            <p>
+                This discussion forum is designed for learners to share
+                their understanding, ask questions, and exchange knowledge
+                about Artificial Intelligence and Python programming.
+                Whether you've learned a new concept or solved a coding
+                challenge, feel free to contribute and inspire others.
+            </p>
+
+        </section>
+
+        <!-- Discussion Form -->
+
+        <section class="discussion-form">
+
+            <h2>📝 Share Your Thoughts</h2>
+
+            <form action="/submit" method="post">
+
+                <label>Name</label>
+
+                
+                <input type="text" name="name" placeholder="Enter your name" required>
+                <label>Comment</label>
+
+                <textarea  name="comment"  rows="5" placeholder="Share your thoughts here..." required></textarea>
+
+                <button type="submit">
+
+                    🚀 Submit Discussion
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Discussion Section -->
+
+        <section class="discussion-list">
+
+            <h2>💬 Community Discussions</h2>
+
+            {% for discussion in discussions %}
+
+                <div class="discussion-card">
+
+                    <h3>👤 {{ discussion.name }}</h3>
+
+                    <p class="time">
+                        🕒 {{ discussion.date }} {{ discussion.time }}
+                    </p>
+
+                    <p>
+                        {{ discussion.comment }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>
